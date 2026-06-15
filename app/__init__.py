@@ -1,0 +1,2 @@
+"""Agent scaffold application package."""
+

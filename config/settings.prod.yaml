@@ -1,0 +1,6 @@
+app:
+  env: prod
+  debug: false
+
+tasks:
+  store_backend: sqlalchemy

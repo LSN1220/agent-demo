@@ -1,0 +1,55 @@
+app:
+  name: agent-scaffold
+  env: dev
+  debug: true
+
+api:
+  host: 0.0.0.0
+  port: 8000
+
+model:
+  default_chat_provider: deepseek
+  default_chat_model: deepseek-v4-pro
+  default_embedding_model: BAAI/bge-m3
+  temperature: 0.2
+  max_tokens: 1024
+  providers:
+    deepseek:
+      base_url: ${DEEPSEEK_BASE_URL}
+      api_key: ${DEEPSEEK_API_KEY}
+      capabilities:
+        chat: true
+        streaming: true
+        tool_calling: true
+        structured_output: true
+        embedding: false
+
+redis:
+  url: ${REDIS_URL}
+  task_status_ttl_seconds: 86400
+  session_ttl_seconds: 3600
+
+tasks:
+  # memory keeps local development and unit tests dependency-light.
+  # Set to sqlalchemy in production to persist task metadata in PostgreSQL.
+  store_backend: memory
+
+database:
+  url: ${DATABASE_URL}
+
+chroma:
+  host: ${CHROMA_HOST}
+  port: ${CHROMA_PORT}
+  collection: agent_scaffold
+
+sse:
+  max_stream_duration_seconds: 120
+  max_concurrent_streams: 20
+  max_events_per_run: 1000
+  model_stream_timeout_seconds: 60
+  tool_call_timeout_seconds: 15
+
+observability:
+  json_logging: true
+  prometheus_enabled: true
+  otel_trace_context_enabled: true

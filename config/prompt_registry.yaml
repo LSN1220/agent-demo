@@ -1,0 +1,12 @@
+task_agent:
+  system:
+    path: app/prompts/task_agent/system.md
+    version: v1
+    variables: []
+
+rag_agent:
+  system:
+    path: app/prompts/rag_agent/system.md
+    version: v1
+    variables: ["context"]
+
